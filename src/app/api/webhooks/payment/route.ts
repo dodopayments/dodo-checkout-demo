@@ -1,11 +1,27 @@
 import { NextRequest, NextResponse } from 'next/server'
 import clientPromise from '@/lib/mongo'
+import { verifyDodoWebhook, WebhookVerificationError } from '@/lib/verify-webhook'
 
 // Webhook to handle payment confirmations from Dodo Payments
 export async function POST(request: NextRequest) {
+  // Only act on deliveries signed by Dodo Payments. Without this check anyone
+  // could POST a "payment.succeeded" event and mark any user as paid.
+  let body: PaymentWebhookData
   try {
-    const body = await request.json()
-    
+    body = verifyDodoWebhook<PaymentWebhookData>(
+      await request.text(),
+      request.headers,
+      process.env.DODO_PAYMENTS_WEBHOOK_KEY
+    )
+  } catch (error) {
+    if (error instanceof WebhookVerificationError) {
+      return NextResponse.json({ error: 'Invalid webhook signature' }, { status: 401 })
+    }
+    console.error('Webhook verification failed:', error)
+    return NextResponse.json({ error: 'Webhook not configured' }, { status: 500 })
+  }
+
+  try {
     const eventType = body.event_type || body.type
     
     // Handle different event types

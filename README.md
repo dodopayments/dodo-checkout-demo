@@ -76,6 +76,7 @@ Auth providers (enable at least one sign-in method):
 
 Dodo Payments (test environment):
 - `DODO_PAYMENTS_API_KEY` – server-side secret key for Dodo test API
+- `DODO_PAYMENTS_WEBHOOK_KEY` – webhook signing key (`whsec_...`) from Dodo Payments > Developer > Webhooks. Required by `/api/webhooks/payment`; keep it server-side (no `NEXT_PUBLIC_` prefix)
 - `NEXT_PUBLIC_APP_URL` – app base URL used in return URLs (default `http://localhost:3000`)
 
 Notes:
@@ -104,7 +105,7 @@ Sign in from `/auth/signin`, visit `Pricing`, complete a test checkout, and revi
 - `POST /api/verify-payment` – Manually verify payment/subscription with Dodo (handy locally).
 - `POST /api/webhooks/payment` – Receives Dodo webhooks (configure in production; optional locally).
 
-Webhook signature verification is stubbed; add verification before going to production.
+Webhook deliveries are verified against `DODO_PAYMENTS_WEBHOOK_KEY` ([Standard Webhooks](https://www.standardwebhooks.com/) signatures, 5-minute timestamp window) before anything is written. Unsigned or forged requests get a 401.
 
 ---
 

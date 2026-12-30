@@ -9,7 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@auth/mongodb-adapter": "^3.11.0",
+    "@auth/mongodb-adapter": "^3.11.3",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "15.1.4",
@@ -26,9 +26,10 @@
     "clsx": "^2.1.1",
     "cobe": "^0.6.5",
     "dodopayments-checkout": "^1.9.7",
-    "mongoose": "^8.0.0",
-    "next": "15.5.29",
-    "next-auth": "^5.0.0-beta.25",
+    "mongodb": "^7.9.1",
+    "mongoose": "^9.13.5",
+    "next": "15.5.31",
+    "next-auth": "^5.0.0-beta.32",
     "next-themes": "^0.4.6",
     "react": "19.0.0",
     "react-dom": "19.0.0",
@@ -45,12 +46,20 @@
     "@types/react-dom": "19.0.2",
     "eslint": "^8.57.1",
     "eslint-config-next": "15.1.4",
-    "postcss": "^8.5.6",
+    "postcss": "^8.5.23",
     "prettier": "^3.6.2",
     "prettier-plugin-tailwindcss": "^0.6.14",
     "shiki": "^1.29.2",
     "tailwindcss": "^3.4.18",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@auth/mongodb-adapter": {
+      "mongodb": "$mongodb"
+    },
+    "next": {
+      "postcss": "$postcss"
+    }
   },
   "pnpm": {
     "overrides": {

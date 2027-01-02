@@ -25,7 +25,7 @@
     "@types/mdx": "^2.0.13",
     "clsx": "^2.1.1",
     "cobe": "^0.6.5",
-    "dodopayments-checkout": "^1.9.7",
+    "dodopayments-checkout": "^2.3.0",
     "mongodb": "^7.9.1",
     "mongoose": "^9.13.5",
     "next": "15.5.31",
